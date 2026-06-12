@@ -1,0 +1,13 @@
+Assumption,Value,ASC 718 ref,Methodology
+Valuation technique,CRR Binomial Lattice (barrier inside tree),718-10-55-17/18,Cox-Ross-Rubinstein; dual V_hit/V_nohit arrays; no post-hoc scaling
+Market condition,"H=453.63 (140.00%xS0), window=3.0yr",718-10-55-64; 718-20-25-14,Up-and-in barrier tracked at each lattice node
+Stock price S0,324.0184,718-10-55-4,Observable closing price on grant date
+Expected volatility,38.1158%,718-10-55-35 to 55-41,Variance blend: w_hist=50% sigma_hist=29.3569% + w_iv=50% sigma_iv=45.2084%
+Risk-free rate,4.1046% at T=10yr,718-10-55-28 to 55-30,"US Treasury CMT (FRED), cc, interp at contractual term; ISO string key"
+Dividend yield,1.6984%,718-10-55-31 to 55-34,TTM cash div / S0; cc. Source: TTM dividends/asof price
+Contractual term,10.0 yr,718-10-55-17,Full contractual term used in lattice (not expected term)
+Vesting/service period,0.7778 yr,718-10-25-20,derived median hit time (0.78 yr)
+SOEF schedule,"[(0.7777777777777777, 10.0, 2.0)]",718-20-55-8,Time-varying schedule supported; calibrate to historical exercise data
+Post-vest termination,3%/yr,718-10-55-11,"Involuntary exit; ITM->forced exercise at intrinsic, OTM->forfeit"
+Implied E[T],nan yr,718-10-55-30,BS inversion: solve E[T] s.t. BS(E[T])=lattice FV
+MC cross-check,194.1838 (SE=0.61444),718-10-55-17,Integrated two-phase MC; path-corr-correct; NB1+NB2
